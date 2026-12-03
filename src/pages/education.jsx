@@ -1,95 +1,115 @@
 import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   FaCode,
   FaProjectDiagram,
   FaChevronDown,
-  FaChevronUp,
+  FaGraduationCap,
+  FaRegCalendarAlt,
+  FaMapMarkerAlt,
 } from "react-icons/fa";
 import brockPhoto from "../assets/brock.png";
 
+const courses = [
+  {
+    code: "COSC 2P03",
+    title: "Advanced Data Structures",
+    description:
+      "This course deepened my understanding of complex data structures like trees, graphs, and hash tables, along with advanced techniques in sorting, searching, recursion, and algorithm analysis. I gained hands-on experience implementing and optimizing these structures for various real-world applications.",
+  },
+  {
+    code: "COSC 2P12",
+    title: "Computer Architecture",
+    description:
+      "Focusing on the evolution of digital computers, this course covered the architecture of modern computers, including functional units, control, buses, and memory management. I developed a strong understanding of low-level computer operations and programming in assembly language.",
+  },
+  {
+    code: "COSC 3P94",
+    title: "Human Computer Interaction",
+    description:
+      "This course explored the human aspect of computing, teaching me to design user-friendly systems by considering human factors and various interaction paradigms. I applied design methodologies such as GOMS and Task Analysis to optimize the user experience.",
+  },
+  {
+    code: "COSC 4P14",
+    title: "Advanced Computer Networks",
+    description:
+      "Through this course, I gained expertise in networking protocols and distributed systems, with a focus on their applications and underlying principles. This course has strengthened my understanding of modern networking technologies.",
+  },
+  {
+    code: "COSC 4P84",
+    title: "Natural Language Processing",
+    description:
+      "I explored the intersection of machine learning and natural language processing, learning advanced algorithms and techniques for processing and understanding human language. This course equipped me with the knowledge to apply these techniques to real-world tasks like sentiment analysis and language modeling.",
+  },
+  {
+    code: "COSC 3P95",
+    title: "Software Testing",
+    description:
+      "This course focused on various software development principles beyond programming, such as debugging, testing, and performance evaluation. I learned techniques for ensuring software quality through static and dynamic analysis, regression testing, and defect tracking.",
+  },
+];
+
+const projects = [
+  {
+    title: "Detoxifying ChatGPT via Prompt Engineering",
+    description:
+      "Leveraged advanced techniques to filter harmful or inappropriate outputs utilizing the safe edit dataset and prompt engineering techniques.",
+  },
+  {
+    title: "Genetic Algorithm to Decrypt Text",
+    description:
+      "Employing algorithms such as tournament selection, crossover methods, mutation, and elitism. Regularly converged on 93% accuracy.",
+  },
+];
+
 function Education() {
-  const courses = [
-    {
-      courseName: "COSC 2P03 - Advance Data Structures",
-      description:
-        " This course deepened my understanding of complex data structures like trees, graphs, and hash tables, along with advanced techniques in sorting, searching, recursion, and algorithm analysis. I gained hands-on experience implementing and optimizing these structures for various real-world applications.",
-    },
-    {
-      courseName: "COSC 2P12 - Computer Archectcurie",
-      description:
-        "Focusing on the evolution of digital computers, this course covered the architecture of modern computers, including functional units, control, buses, and memory management. I developed a strong understanding of low-level computer operations and programming in assembly language.",
-    },
-    {
-      courseName: "COSC 3P94- Human Computer Interaction",
-      description:
-        "This course explored the human aspect of computing, teaching me to design user-friendly systems by considering human factors and various interaction paradigms. I applied design methodologies such as GOMS and Task Analysis to optimize the user experience.",
-    },
-    {
-      courseName: "COSC 4P14- Advanced Computer Networks",
-      description:
-        "Through this course, I gained expertise in networking protocols and distributed systems, with a focus on their applications and underlying principles. This course has strengthened my understanding of modern networking technologies.",
-    },
-    {
-      courseName: "COSC 4P84 - Natural Language Processing",
-      description:
-        "I explored the intersection of machine learning and natural language processing, learning advanced algorithms and techniques for processing and understanding human language. This course equipped me with the knowledge to apply these techniques to real-world tasks like sentiment analysis and language modeling.",
-    },
-    {
-      courseName: "COSC 3P95 - Software Testing",
-      description:
-        "This course focused on various software development principles beyond programming, such as debugging, testing, and performance evaluation. I learned techniques for ensuring software quality through static and dynamic analysis, regression testing, and defect tracking..",
-    },
-  ];
+  const [open, setOpen] = useState({});
 
-  const projects = [
-    {
-      projectName: "Detoxifying ChatGPT via Prompt Engineering",
-      description:
-        "Leveraged advanced techniques to filter harmful or inappropriate outputs utilizing the safe edit dataset and prompt engineering techniques.",
-    },
-    {
-      projectName: "Genetic Algorithm to Decrypt Text",
-      description:
-        "Employing algorithms such as tournament selection, crossover methods, mutation, and elitism. Regularly converged on 93% accuracy.",
-    },
-  ];
-
-  const [visibleDescriptions, setVisibleDescriptions] = useState({
-    courses: {},
-    projects: {},
-  });
-
-  const toggleDescription = (category, index) => {
-    setVisibleDescriptions((prev) => ({
-      ...prev,
-      [category]: {
-        ...prev[category],
-        [index]: !prev[category][index],
-      },
-    }));
-  };
+  const toggle = (key) => setOpen((prev) => ({ ...prev, [key]: !prev[key] }));
 
   return (
-    <div className="flex flex-col items-center justify-center w-full px-4">
-      <div className="bg-green-800 border border-gray-300 shadow-xl hover:shadow-2xl hover:border-green-400 transition duration-300 rounded-xl p-6 w-full max-w-4xl">
-        <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
-          <h5 className="text-xl font-serif text-white">
-            Bachelor of Science in Computer Science (Honours)
-          </h5>
-          <small className="text-gray-200">Sept 2020 - July 2025</small>
+    <div className="flex w-full justify-center px-4">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.1 }}
+        className="w-full max-w-5xl rounded-2xl border border-white/20 bg-green-600/40 backdrop-blur-md p-6 md:p-8 shadow-xl transition-all duration-300 hover:border-green-400 hover:shadow-2xl hover:shadow-green-900/40"
+      >
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+          <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl bg-white p-2 shadow-md">
+            <img
+              alt="Brock University logo"
+              src={brockPhoto}
+              className="max-h-full max-w-full object-contain"
+            />
+          </div>
+
+          <div className="flex-1 min-w-0">
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-white">
+              Brock University
+            </h2>
+            <p className="mt-1 flex items-center gap-2 font-semibold text-green-200">
+              <FaGraduationCap />
+              Bachelor of Science in Computer Science (Honours)
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2 text-xs text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1">
+                <FaRegCalendarAlt className="text-green-300" />
+                Sept 2020 – July 2025
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1">
+                <FaMapMarkerAlt className="text-green-300" />
+                St. Catharines, ON
+              </span>
+            </div>
+          </div>
         </div>
 
-        <div className="flex items-center space-x-4 mb-6">
-          <img
-            alt="Brock University"
-            src={brockPhoto}
-            className="rounded-md h-28 w-28"
-          />
+        <hr className="my-6 border-white/15" />
 
-          <h1 className=" text-4xl font-serif text-white">Brock University</h1>
-        </div>
-
-        <p className="text-white font-semibold mb-6">
+        <p className="mb-8 text-gray-100 leading-relaxed">
           Throughout my Bachelor of Science in Computer Science (Honours) at
           Brock University, I have undertaken a variety of challenging and
           enriching courses that have shaped my skills and knowledge in both
@@ -97,64 +117,85 @@ function Education() {
         </p>
 
         <Section
-          icon={<FaCode className="text-white mr-2" />}
-          title="Relevant Course Material"
+          icon={<FaCode />}
+          title="Relevant Coursework"
           items={courses}
           category="courses"
-          visibleDescriptions={visibleDescriptions}
-          toggleDescription={toggleDescription}
+          open={open}
+          toggle={toggle}
         />
 
         <Section
-          icon={<FaProjectDiagram className="text-white mr-2" />}
+          icon={<FaProjectDiagram />}
           title="Notable Projects"
           items={projects}
           category="projects"
-          visibleDescriptions={visibleDescriptions}
-          toggleDescription={toggleDescription}
+          open={open}
+          toggle={toggle}
         />
-      </div>
+      </motion.div>
     </div>
   );
 }
 
-function Section({
-  icon,
-  title,
-  items,
-  category,
-  visibleDescriptions,
-  toggleDescription,
-}) {
+function Section({ icon, title, items, category, open, toggle }) {
   return (
-    <div className="mb-6">
-      <div className="text-white font-semibold flex items-center mb-2">
-        {icon}
+    <div className="mb-8 last:mb-0">
+      <h3 className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-white">
+        <span className="text-green-300">{icon}</span>
         {title}
-      </div>
-      <ul className="space-y-2">
-        {items.map((item, index) => (
-          <li key={index}>
-            <div className="flex flex-col">
+      </h3>
+
+      <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
+        {items.map((item, index) => {
+          const key = `${category}-${index}`;
+          const isOpen = !!open[key];
+          return (
+            <li
+              key={key}
+              className={`overflow-hidden rounded-xl border bg-black/20 transition-colors duration-300 ${
+                isOpen
+                  ? "border-green-400"
+                  : "border-white/10 hover:border-green-400/60"
+              }`}
+            >
               <button
-                onClick={() => toggleDescription(category, index)}
-                className="bg-green-700 bg-opacity-50 text-white px-4 py-2 rounded-lg flex items-center justify-between hover:bg-green-500 transition duration-200"
+                onClick={() => toggle(key)}
+                aria-expanded={isOpen}
+                className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-white transition-colors duration-200 hover:bg-green-500/20"
               >
-                {item[category === "courses" ? "courseName" : "projectName"]}
-                {visibleDescriptions[category][index] ? (
-                  <FaChevronUp className="ml-2 transition-transform" />
-                ) : (
-                  <FaChevronDown className="ml-2 transition-transform" />
-                )}
+                <span className="flex flex-col">
+                  {item.code && (
+                    <span className="mb-1 w-fit rounded bg-green-500 px-2 py-0.5 text-[10px] font-semibold tracking-wide">
+                      {item.code}
+                    </span>
+                  )}
+                  <span className="font-semibold">{item.title}</span>
+                </span>
+                <FaChevronDown
+                  className={`shrink-0 text-green-300 transition-transform duration-300 ${
+                    isOpen ? "rotate-180" : ""
+                  }`}
+                />
               </button>
-              {visibleDescriptions[category][index] && (
-                <p className="mt-2 text-sm text-gray-200 bg-green-600 rounded-lg p-4">
-                  {item.description}
-                </p>
-              )}
-            </div>
-          </li>
-        ))}
+
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                  >
+                    <p className="px-4 pb-4 text-sm leading-relaxed text-gray-200">
+                      {item.description}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
